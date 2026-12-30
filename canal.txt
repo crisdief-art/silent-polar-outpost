@@ -1,1 +1,2 @@
 configurar
+# nome centralizado no banner
