@@ -12,5 +12,5 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 - Ele ve e aprova o video antes de publicar.
 
 ## Como fazer
-- cenas/grade.py: a cor. cenas/render.py: camera lenta e emenda da amostra (clipes Pexels 34088514 a partir de 17,6 s e 28901311).
+- cenas/01: video 01 (12 cenas do Pexels, cor, camera lenta 2x, 9 faixas do ElevenMusic, 45 min). Rodar com AMOSTRA=1 faz so um exemplo de 39 s. O exemplo foi mandado ao dono em 30/12/2026; esperar a aprovacao antes de montar inteiro e publicar.
 - canal.txt: conferir ou configurar (banner e bio).
