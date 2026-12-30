@@ -1,0 +1,24 @@
+name: publicar
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: [publicar.txt]}
+permissions: {contents: read}
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          for i in 1 2 3; do sudo timeout 240 apt-get update -qq && sudo timeout 400 apt-get install -y -qq ffmpeg && break; sleep 10; done
+          pip install -q numpy google-api-python-client google-auth
+          df -h . | tail -1
+          python -u publicar.py 2>&1 | tee saida.txt; R=${PIPESTATUS[0]}
+          echo "::notice::$(tail -6 saida.txt | tr '\n' ' ')"; exit $R
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

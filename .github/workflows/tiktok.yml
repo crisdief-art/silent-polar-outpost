@@ -1,0 +1,16 @@
+name: tiktok
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: [tiktok.txt]}
+permissions: {contents: write}
+concurrency: tiktok
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for i in 1 2 3; do sudo timeout 240 apt-get update -qq && sudo timeout 400 apt-get install -y -qq ffmpeg && break; sleep 10; done
+          python3 -u tiktok.py
+        env: {GH_TOKEN: "${{ github.token }}"}
