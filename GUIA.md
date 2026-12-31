@@ -10,12 +10,12 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 - Nunca escrever nos textos que foi feito com IA, nem afirmar o contrario.
 - Diferente do Ambient Alone: aqui e calmo, sem historia na tela.
 - SOM DO TIKTOK: em 30/12/2026 o video 01 estourou no TikTok em dois celulares (o arquivo enviado e limpo, YouTube perfeito). Tirar o grave NAO resolveu. No teste curto dele no TikTok: musica original limpa, original em mono limpa, vento por baixo "horrivel" (nunca usar). montar.py agora grava a versao em pe inteira de novo, com a musica original em mono.
-- ATENCAO: a v3 longa (regravada inteira, musica original em mono) TAMBEM estourou no TikTok (30/12/2026, 23:04). No mesmo TikTok, a mesma musica num video de 80 s tocou limpa. Ou seja: video longo com esta musica estoura la. NAO publicar o video de 45 min no TikTok; so no YouTube, ate haver nota nova do dono aqui.
+- DECISAO DO DONO (30/12/2026, 23:05): a v3 longa no TikTok ainda tem um pouco do problema, mas "melhorou muito" e fica como esta. Os proximos videos saem de 45 min no YouTube E no TikTok, com o montar.py atual (versao em pe gravada inteira, musica original em mono). Nao trocar por video curto (ele recusou), nao tirar grave, nao por vento. A gravacao no robo leva uns 20 min.
 - Ritmo (aprovado por ele em 30/12/2026): 2 videos por semana as 20:00 de Brasilia, no YouTube e no TikTok, sozinho. SEGUNDA = The Outpost, QUINTA = The Road. Ele recebe capa e previa na vespera e pode cancelar ate as 20h do dia.
 - Video 02 (The Outpost): segunda, 04/01/2027. Video 03 (The Road): quinta, 07/01/2027.
 
 ## Como fazer
-- cenas/01: video 01, The Road North (12 cenas do Pexels, cor, camera lenta 2x, 9 faixas do ElevenMusic). NO AR desde 30/12/2026 no YouTube (RCvzIXLGpZU) e no TikTok (Zernio silent-polar-outpost-01-v3, estoura; as versoes 01 e v2 o dono ja excluiu). Publicado como teste a pedido do dono. Nao publicar de novo.
+- cenas/01: video 01, The Road North (12 cenas do Pexels, cor, camera lenta 2x, 9 faixas do ElevenMusic). NO AR desde 30/12/2026 no YouTube (RCvzIXLGpZU) e no TikTok (Zernio silent-polar-outpost-01-v3, e a que fica; as versoes 01 e v2 o dono ja excluiu). Publicado como teste a pedido do dono. Nao publicar de novo.
 - canal.txt: conferir ou configurar (banner e bio).
 - videos/NN: loop-1.mp4 e loop-2.mp4 (deitado), tiktok-loop-1 e -2 (em pe), musica.opus (45 min, define a duracao), capa.jpg, video.json (com "playlist": The Road ou The Outpost). montar.py repete o laco ate a musica acabar.
 - publicar.txt: `NN AAAA-MM-DDTHH:MM`, push, ler ENVIADO e ESTREIA no log e gravar o "id". tiktok.txt: `NN` (para refazer: `NN v2`, o Zernio recusa arquivo e texto repetidos), push, esperar PRONTO e agendar no Zernio (accountId 6b3589f578f11c857468b721, externalId silent-polar-outpost-NN, mesmas platformOptions do post overthinking-drive-02).
