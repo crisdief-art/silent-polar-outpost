@@ -1,11 +1,13 @@
+"""Uso, dentro de uma pasta de trabalho com cenas.py e clips/ID.mp4: python3 producao/render.py 1920 1080 h.mp4  e  1080 1920 v.mp4 (cada um uns 13 min; rodar os dois juntos em segundo plano)."""
 import sys,subprocess,cv2,numpy as np
-from corr import grade
+sys.path[:0]=[__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'.']
+from cor import grade
 from cenas import C
 W,H,out=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];K=45;cv2.setNumThreads(1)
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
 YY,XX=np.mgrid[0:H,0:W].astype(np.float32);sw,sh=W//4,H//4
 def cena(i,s,d,cx,p,passo):
-    c=cv2.VideoCapture(f'/home/claude/clips/{i}.mp4');fps=c.get(5);c.set(1,round(s*fps));n=int(d*fps);a=ga=None;k=0
+    c=cv2.VideoCapture(f'clips/{i}.mp4');fps=c.get(5);c.set(1,round(s*fps));n=int(d*fps);a=ga=None;k=0
     for j in range(n):
         ok,f=c.read()
         if not ok:break

@@ -1,5 +1,8 @@
 import cv2,numpy as np
-from cor import _T
+xs=np.array([0,.10,.22,.38,.55,.75,1.0])
+R=np.array([0,3,8,9,3,4,20]);G=np.array([2,13,36,64,98,128,150]);B=np.array([2,17,47,86,134,170,192])
+_T=np.stack([np.interp(np.linspace(0,1,4096),xs,c) for c in (B,G,R)],1).astype(np.float32)
+_rng=np.random.default_rng(1);_N=[_rng.normal(0,.7,(2000,2000,1)).astype(np.float32) for _ in range(4)]
 _rng=np.random.default_rng(1);_N=[_rng.normal(0,.7,(1920,1920)).astype(np.float32) for _ in range(4)]
 _l=np.linspace(0,1,4096,dtype=np.float32);_c={}
 def grade(f,expo=1.,gam=1.,top=.75,sky=.3,hz=.5,chao=1.06,gg=.84,verde=1.25,k=0,**_):

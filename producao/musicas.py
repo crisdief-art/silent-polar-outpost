@@ -1,5 +1,6 @@
 import numpy as np,scipy.io.wavfile as w
 S=48000
+# (nome, arquivo pN.wav, inicio, fim): cortar silencios do comeco e do fim
 O=[('Blue Hour Breaths',1,1,290),('Nordic Glow',2,4,284),('Snowborne Hush',3,78,238),('Frozen Lake Dusk',4,2,292),('Tide of Quiet Resound',5,3,293),("Dusk's Last Road",6,2,290),('Pale Blue Ascent',7,3,288),('Warm Loop Haze',8,3,293),('Warm Hearth Solace',9,2,288),('Blue Hour Breaths (reprise)',1,1,296)]
 n=int(5.9*S);t=np.linspace(0,np.pi/2,n)[:,None].astype(np.float32);tot=sum(int((b-a)*S) for _,_,a,b in O)-n*(len(O)-1)
 o=np.lib.format.open_memmap('/tmp/o.npy','w+',np.int16,(tot,2));p=0;fim=None
