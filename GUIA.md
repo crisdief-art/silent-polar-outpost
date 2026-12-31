@@ -14,10 +14,10 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 - Video 02 (The Outpost): segunda, 04/01/2027. Video 03 (The Road): quinta, 07/01/2027.
 
 ## Como fazer
-- cenas/01: video 01, The Road North (12 cenas do Pexels, cor, camera lenta 2x, 9 faixas do ElevenMusic). NO AR desde 30/12/2026 no YouTube (RCvzIXLGpZU) e no TikTok (Zernio silent-polar-outpost-01). Publicado como teste a pedido do dono. Nao publicar de novo.
+- cenas/01: video 01, The Road North (12 cenas do Pexels, cor, camera lenta 2x, 9 faixas do ElevenMusic). NO AR desde 30/12/2026 no YouTube (RCvzIXLGpZU) e no TikTok (Zernio silent-polar-outpost-01-v2, som consertado; o silent-polar-outpost-01 estourava e o dono mandou excluir). Publicado como teste a pedido do dono. Nao publicar de novo.
 - canal.txt: conferir ou configurar (banner e bio).
 - videos/NN: loop-1.mp4 e loop-2.mp4 (deitado), tiktok-loop-1 e -2 (em pe), musica.opus (45 min, define a duracao), capa.jpg, video.json (com "playlist": The Road ou The Outpost). montar.py repete o laco ate a musica acabar.
-- publicar.txt: `NN AAAA-MM-DDTHH:MM`, push, ler ENVIADO e ESTREIA no log e gravar o "id". tiktok.txt: `NN`, push, esperar PRONTO e agendar no Zernio (accountId 6b3589f578f11c857468b721, externalId silent-polar-outpost-NN, mesmas platformOptions do post overthinking-drive-02).
+- publicar.txt: `NN AAAA-MM-DDTHH:MM`, push, ler ENVIADO e ESTREIA no log e gravar o "id". tiktok.txt: `NN` (para refazer: `NN v2`, o Zernio recusa arquivo e texto repetidos), push, esperar PRONTO e agendar no Zernio (accountId 6b3589f578f11c857468b721, externalId silent-polar-outpost-NN, mesmas platformOptions do post overthinking-drive-02).
 - Conferir sempre: placa de carro legivel, saltos na emenda, chao claro.
 
 ## Producao, passo a passo
