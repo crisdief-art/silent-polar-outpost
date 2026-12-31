@@ -5,6 +5,7 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 ## Regras do dono (King Bale, 30/12/2026)
 - Tres temas: estradas (The Road), postos isolados (The Outpost) e aurora boreal (Northern Lights, pedido dele em 31/12/2026), cada um com a sua playlist. Videos de 45 minutos no YouTube (deitado) e no TikTok (em pe).
 - Estilo: azul-petroleo saturado, montanha escura, camera lenta. Chao e estrada visiveis: ele pediu para clarear o chao.
+- NUNCA ESCURECER O CHAO (reforcado por ele em 31/12/2026, vale para os tres temas e para a capa). Conferir em todas as cenas, nos dois formatos: neve, estrada e agua com brilho medio (cinza, abaixo de hz) de 40 ou mais; se ficar abaixo, subir chao (1.7 a 1.9) e baixar gg (.68 a .72) e olhar se nao apareceu faixa no horizonte. Cena em que o chao e so silhueta preta: no maximo 1 ou 2 por video, nunca na abertura nem na capa.
 - So filmagem com licenca livre (Pexels). Nunca usar videos ou fotos do perfil do Instagram que serviu de referencia de cor.
 - Musica no ElevenMusic. Nunca Suno.
 - Nunca escrever nos textos que foi feito com IA, nem afirmar o contrario.
@@ -37,7 +38,7 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 - So aurora de verdade, filmada. Nunca pintar, gerar ou reforcar aurora em ceu que nao tem. Aurora sobre neve, cabana, montanha, lago ou estrada; ceu puro so em poucas cenas.
 - Cor: o grade() normal apaga o verde. Usar aurora=.9 nos parametros da cena (producao/cor.py) e aurora como ultimo numero do capa.py. O verde e o violeta ficam reais e o resto segue azul-petroleo. hz = horizonte de verdade (quase sempre .75 a .9): se ficar mais alto, aparece uma faixa clara no ceu. Chao visivel, como sempre.
 - Porto ou vila com luz forte: juntar real=.35 a .7, senao as luzes viram manchas azuis. Aurora palida: aurora=1.9.
-- Modelo pronto: cenas/aurora/cenas.py (previa de 5 cenas mandada ao dono em 31/12/2026).
+- Modelo pronto: cenas/aurora/cenas.py. O dono viu a previa em 31/12/2026 e aprovou velocidade e cores ("ficou otimo"); o chao do modelo ja foi clareado depois disso.
 - Movimento: quase todos os clipes sao timelapse. Desacelerar SEMPRE: antes do render, ffmpeg -vf "minterpolate=fps=50:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" (dobro dos quadros; 60 para clipe de 15 qps), e passo 2 no render. Recusar estrelas em rastro, corte e tremor.
 - Quantidade: pelo menos 6 clipes diferentes com aurora; completar as 10 a 12 cenas com noite de inverno real (neve, cabana acesa, montanha). Aurora livre e rara no Pexels: do segundo video em diante pode reaproveitar clipes ja usados, com outro trecho, outro recorte e outra ordem, desde que a cena de abertura e a capa sejam novas em relacao aos 3 ultimos videos de aurora e entre pelo menos 1 clipe novo sempre que houver. Se nem assim chegar a 6 diferentes, nao publicar nesse sabado e avisar o dono. Buscas ja feitas: aurora borealis; northern lights Iceland; aurora borealis snowy mountains; green aurora sky lake Norway timelapse; northern lights over cabin or road at night. Variar as palavras.
 - Textos: nao dizer que e Islandia se a pagina do clipe nao disser. Titulo com "Northern Lights" ou "Aurora". Musica: mais aberta e luminosa, pads longos, sem vento por baixo.
