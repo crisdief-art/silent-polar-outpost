@@ -23,7 +23,8 @@ def ver(yt, canal, vid):
     v = i[0]; print("VIDEO", vid, "|", v["status"]["privacyStatus"], v["status"]["uploadStatus"], "|", v["contentDetails"].get("duration"), "|", v.get("processingDetails", {}).get("processingStatus"), "|", v["snippet"]["title"]); return v
 
 PLAYLISTS = {"The Road": "Slow journeys along empty northern roads, with calm ambient music for sleep, focus and quiet nights.",
- "The Outpost": "Small shelters far away in the cold, with calm ambient music for sleep, focus and quiet nights."}
+ "The Outpost": "Small shelters far away in the cold, with calm ambient music for sleep, focus and quiet nights.",
+ "Northern Lights": "Slow aurora over quiet winter landscapes, with calm ambient music for sleep, focus and quiet nights."}
 
 def playlist(yt, vid, nome="The Road"):
     p = next((x["id"] for x in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []) if x["snippet"]["title"] == nome), None)

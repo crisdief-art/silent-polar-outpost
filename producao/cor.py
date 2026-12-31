@@ -5,7 +5,7 @@ _T=np.stack([np.interp(np.linspace(0,1,4096),xs,c) for c in (B,G,R)],1).astype(n
 _rng=np.random.default_rng(1);_N=[_rng.normal(0,.7,(2000,2000,1)).astype(np.float32) for _ in range(4)]
 _rng=np.random.default_rng(1);_N=[_rng.normal(0,.7,(1920,1920)).astype(np.float32) for _ in range(4)]
 _l=np.linspace(0,1,4096,dtype=np.float32);_c={}
-def grade(f,expo=1.,gam=1.,top=.75,sky=.3,hz=.5,chao=1.06,gg=.84,verde=1.25,k=0,**_):
+def grade(f,expo=1.,gam=1.,top=.75,sky=.3,hz=.5,chao=1.06,gg=.84,verde=1.25,k=0,aurora=0,**_):
     h,w=f.shape[:2];key=(h,w,round(hz,3),expo,gam,top,sky,chao,gg)
     if key not in _c:
         if len(_c)>2:_c.clear()
@@ -23,4 +23,9 @@ def grade(f,expo=1.,gam=1.,top=.75,sky=.3,hz=.5,chao=1.06,gg=.84,verde=1.25,k=0,
     wm=np.clip((np.minimum(G,R*1.05)-B-.02)*6,0,1)*np.clip((G*1.12-R)*12,0,1)
     if wm.mean()>.002:
         ch=(s-s.mean(2,keepdims=True))*255*(wm*g)[...,None];o=o+cv2.resize(ch,(w,h))
+    if aurora:   # mantem o verde/violeta real da aurora no ceu (acima de hz); 0 = desligado, 1 = cor original
+        t=np.interp(np.linspace(0,1,h//2,dtype=np.float32),[0,max(hz-.02,.001),min(hz+.06,1),1.001],[1,1,.25,.25]).astype(np.float32)[:,None]
+        mx=s.max(2);m=np.clip((mx-s.min(2))/(mx+.05)*2.2-.35,0,1)*np.clip((mx-.06)*7,0,1)*t*aurora
+        m=cv2.resize(cv2.GaussianBlur(m,(0,0),6),(w,h))[...,None]
+        o=o*(1-m)+np.minimum(f.astype(np.float32)*expo,245)*m
     return o+_N[k%4][:h,:w,None]

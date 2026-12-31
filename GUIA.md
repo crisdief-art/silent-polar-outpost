@@ -3,7 +3,7 @@
 Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 
 ## Regras do dono (King Bale, 30/12/2026)
-- Dois temas: estradas (The Road) e postos isolados (The Outpost), cada um com a sua playlist. Videos de 45 minutos no YouTube (deitado) e no TikTok (em pe).
+- Tres temas: estradas (The Road), postos isolados (The Outpost) e aurora boreal (Northern Lights, pedido dele em 31/12/2026), cada um com a sua playlist. Videos de 45 minutos no YouTube (deitado) e no TikTok (em pe).
 - Estilo: azul-petroleo saturado, montanha escura, camera lenta. Chao e estrada visiveis: ele pediu para clarear o chao.
 - So filmagem com licenca livre (Pexels). Nunca usar videos ou fotos do perfil do Instagram que serviu de referencia de cor.
 - Musica no ElevenMusic. Nunca Suno.
@@ -11,13 +11,13 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 - Diferente do Ambient Alone: aqui e calmo, sem historia na tela.
 - SOM DO TIKTOK: em 30/12/2026 o video 01 estourou no TikTok em dois celulares (o arquivo enviado e limpo, YouTube perfeito). Tirar o grave NAO resolveu. No teste curto dele no TikTok: musica original limpa, original em mono limpa, vento por baixo "horrivel" (nunca usar). montar.py agora grava a versao em pe inteira de novo, com a musica original em mono.
 - DECISAO DO DONO (30/12/2026, 23:05): a v3 longa no TikTok ainda tem um pouco do problema, mas "melhorou muito" e fica como esta. Os proximos videos saem de 45 min no YouTube E no TikTok, com o montar.py atual (versao em pe gravada inteira, musica original em mono). Nao trocar por video curto (ele recusou), nao tirar grave, nao por vento. A gravacao no robo leva uns 20 min.
-- Ritmo (aprovado por ele em 30/12/2026): 2 videos por semana as 20:00 de Brasilia, no YouTube e no TikTok, sozinho. SEGUNDA = The Outpost, QUINTA = The Road. Ele recebe capa e previa na vespera e pode cancelar ate as 20h do dia.
-- Video 02 (The Outpost): segunda, 04/01/2027. Video 03 (The Road): quinta, 07/01/2027.
+- Ritmo (aprovado por ele em 30/12/2026): 2 videos por semana as 20:00 de Brasilia, no YouTube e no TikTok, sozinho. SEGUNDA = The Outpost. QUINTA = alterna Northern Lights e The Road, comecando por Northern Lights em 07/01/2027 (o ritmo continua em 2 por semana). Ele recebe capa e previa na vespera e pode cancelar ate as 20h do dia.
+- Video 02 (The Outpost): segunda, 04/01/2027. Video 03 (Northern Lights): quinta, 07/01/2027. Video 05 (The Road): quinta, 14/01/2027.
 
 ## Como fazer
 - cenas/01: video 01, The Road North (12 cenas do Pexels, cor, camera lenta 2x, 9 faixas do ElevenMusic). NO AR desde 30/12/2026 no YouTube (RCvzIXLGpZU) e no TikTok (Zernio silent-polar-outpost-01-v3, e a que fica; as versoes 01 e v2 o dono ja excluiu). Publicado como teste a pedido do dono. Nao publicar de novo.
 - canal.txt: conferir ou configurar (banner e bio).
-- videos/NN: loop-1.mp4 e loop-2.mp4 (deitado), tiktok-loop-1 e -2 (em pe), musica.opus (45 min, define a duracao), capa.jpg, video.json (com "playlist": The Road ou The Outpost). montar.py repete o laco ate a musica acabar.
+- videos/NN: loop-1.mp4 e loop-2.mp4 (deitado), tiktok-loop-1 e -2 (em pe), musica.opus (45 min, define a duracao), capa.jpg, video.json (com "playlist": The Road, The Outpost ou Northern Lights). montar.py repete o laco ate a musica acabar.
 - publicar.txt: `NN AAAA-MM-DDTHH:MM`, push, ler ENVIADO e ESTREIA no log e gravar o "id". tiktok.txt: `NN` (para refazer: `NN v2`, o Zernio recusa arquivo e texto repetidos), push, esperar PRONTO e agendar no Zernio (accountId 6b3589f578f11c857468b721, externalId silent-polar-outpost-NN, mesmas platformOptions do post overthinking-drive-02).
 - Conferir sempre: placa de carro legivel, saltos na emenda, chao claro.
 
@@ -32,6 +32,14 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 6. producao/capa.py: titulo curto em ingles, maiusculas, no quadro mais bonito. producao/fechar.sh: comprime e poe em videos/NN. video.json no modelo do 01.
 7. python3 montar.py NN, conferir 2700 s e a emenda, apagar video.mp4.
 8. publicar.txt com data, tiktok.txt, Zernio. Cada video ocupa uns 340 MB: depois de 14 dias no ar, pode tirar os mp4 e o opus dele da pasta (nunca apagar do YouTube nem do TikTok).
+
+## Northern Lights (aurora boreal)
+- So aurora de verdade, filmada. Nunca pintar, gerar ou reforcar aurora em ceu que nao tem. Aurora sobre neve, cabana, montanha, lago ou estrada; ceu puro so em poucas cenas.
+- Cor: o grade() normal apaga o verde. Usar aurora=.9 nos parametros da cena (producao/cor.py) e aurora como ultimo numero do capa.py. O verde e o violeta ficam reais e o resto segue azul-petroleo. hz = horizonte de verdade (quase sempre .75 a .9): se ficar mais alto, aparece uma faixa clara no ceu. Chao visivel, como sempre.
+- Movimento: quase todos os clipes sao timelapse. Desacelerar ate a aurora ondular devagar (passo 2, e antes disso minterpolate no ffmpeg se ainda correr). Recusar estrelas em rastro, corte e tremor.
+- Quantidade: pelo menos 6 clipes diferentes com aurora; completar as 10 a 12 cenas com noite de inverno real (neve, cabana acesa, montanha). Se nao achar 6, fazer The Road nessa quinta, avisar o dono e guardar os achados para a seguinte.
+- Textos: nao dizer que e Islandia se a pagina do clipe nao disser. Titulo com "Northern Lights" ou "Aurora". Musica: mais aberta e luminosa, pads longos, sem vento por baixo.
+- Clipes ja vistos e bons: 31401354/13397609_1920_1080_15fps (cabanas na neve, aurora verde forte, Utkarsh Malviya); 28492331/12397892_1920_1080_24fps (verde e violeta, T Honkamies; o comeco azul nao combina). Recusados: 39143391 (aurora quase invisivel), 11210575 (sem aurora, estrelas em rastro).
 
 ## Filmagens
 Usadas no 01: 34088514, 36374734, 28901311, 34476883, 27612713, 29584392, 29112153, 29203999, 37704606, 29204052, 34476881. Reaproveitar so depois de 4 videos.
