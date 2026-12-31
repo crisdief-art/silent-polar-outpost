@@ -10,6 +10,7 @@ Canal: @silentpolaroutpost (YouTube e TikTok). Tudo que e publicado e em ingles.
 - Nunca escrever nos textos que foi feito com IA, nem afirmar o contrario.
 - Diferente do Ambient Alone: aqui e calmo, sem historia na tela.
 - SOM DO TIKTOK (regra dele, 30/12/2026): no TikTok o som do video 01 estourou em dois celulares, embora o arquivo enviado estivesse limpo (a mesma musica fora do TikTok nao estoura). No TikTok usar SEMPRE musica-tiktok.opus (producao/som_tiktok.py: sem grave abaixo de 120 Hz, volume baixo e parelho, pico ate -9 dB). fechar.sh ja faz e montar.py para se faltar. No YouTube o som normal esta perfeito: nao mexer.
+- ATENCAO: em 30/12/2026, 21:52, o dono disse que a v2 no TikTok (ja com esse som) ficou com o mesmo problema. Causa ainda NAO achada; o arquivo enviado esta limpo e no mesmo formato do overthinking-drive-01. Antes de agendar video no TikTok, conferir se ha nota nova aqui; se nao houver, publicar so no YouTube e perguntar a ele sobre o TikTok.
 - Ritmo (aprovado por ele em 30/12/2026): 2 videos por semana as 20:00 de Brasilia, no YouTube e no TikTok, sozinho. SEGUNDA = The Outpost, QUINTA = The Road. Ele recebe capa e previa na vespera e pode cancelar ate as 20h do dia.
 - Video 02 (The Outpost): segunda, 04/01/2027. Video 03 (The Road): quinta, 07/01/2027.
 
