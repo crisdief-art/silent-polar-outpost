@@ -1,0 +1,11 @@
+00:00 Nordic Lightscape
+04:45 Quartz Horizon
+09:31 Endless Horizon
+14:17 Frozen Harbor
+18:58 Northern Stillness
+23:26 Ethereal Tide
+27:50 Frozen Gleam
+32:19 Greenlight Horizons
+36:46 Last Light Haze
+41:11 Nordic Lightscape (reprise)
+dur 2700.0 min -23.9 med -20.1 max -15.5 salto 4.6 em 1920
